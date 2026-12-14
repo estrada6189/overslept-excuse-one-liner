@@ -17,7 +17,7 @@ The setup is responsible behaviour — the alarm was placed across the room prec
 
 ## How it works
 
-`main.py` (Python standard library only) writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt`, defaulting to `/output/entry.txt`. Before writing, it asserts the line is non-blank, contains no newline, and is 1–120 characters long.
+`main.py` (Python standard library only) writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt`, defaulting to `/output/entry.txt`. Before writing, it asserts the line is non-blank, contains no newline, and is 1–120 characters long; after writing, it reads the file back as UTF-8 and asserts the contents on disk match the line exactly, so a truncated or mis-encoded write fails loudly instead of silently submitting a broken entry.
 
 ```bash
 python3 main.py

@@ -25,6 +25,13 @@ def main() -> None:
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
 
+    # Read back and verify: a truncated or mis-encoded write must fail
+    # loudly here rather than silently submit a broken entry.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE, "written entry.txt does not match LINE"
+    assert 1 <= len(written) <= 120, f"written line is {len(written)} chars"
+
 
 if __name__ == "__main__":
     main()
